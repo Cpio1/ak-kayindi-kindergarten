@@ -85,7 +85,7 @@ export const kindergarten = {
    * Скоро подключим». Вставьте ссылку вида
    * "https://drive.google.com/drive/folders/..." — папка должна быть открыта по ссылке.
    */
-  documentsFolderHref: "" as string,
+  documentsFolderHref: "https://drive.google.com/drive/folders/1ynMntvWN2-3_Kzrh1Ghkt6JWi2mesrg4" as string,
 } as const;
 
 export type GroupId = (typeof kindergarten.groups)[number]["id"];
