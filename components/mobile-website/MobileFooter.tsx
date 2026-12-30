@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { kindergarten } from "@/data/kindergarten";
 import { Wave } from "@/components/shared/Decor";
+import { AccessibilityToggle } from "@/components/accessibility/AccessibilityToggle";
 import { useLanguage } from "@/components/shared/LanguageProvider";
 import { navItems } from "@/components/shared/sections";
 import { scrollToSection } from "./scrollToSection";
@@ -20,7 +21,7 @@ export function MobileFooter() {
       <div className="bg-forest pb-28 text-milk">
         <div className="container-mobile pt-6">
           <div className="flex items-center gap-3">
-            <div className="relative size-14 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-milk/30">
+            <div data-photo-small className="relative size-14 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-milk/30">
               <Image src={kindergarten.images.logo.src} alt="" fill sizes="56px" className="object-cover" />
             </div>
             <div>
@@ -57,7 +58,8 @@ export function MobileFooter() {
             </p>
             <p>{t.contacts.hoursValue}</p>
           </div>
-          <p className="mt-5 text-[14px] text-milk/60" suppressHydrationWarning>
+          <AccessibilityToggle withLabel className="mt-4 flex min-h-11 items-center gap-2 text-left text-[16px] text-milk/85 underline decoration-milk/40 underline-offset-4" />
+          <p className="mt-3 text-[14px] text-milk/60" suppressHydrationWarning>
             © {year} «{t.name}» — {t.footer.rights}
           </p>
         </div>

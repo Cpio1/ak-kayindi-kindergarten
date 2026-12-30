@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, Navigation, Phone, X } from "lucide-react";
 import { kindergarten } from "@/data/kindergarten";
+import { AccessibilityToggle } from "@/components/accessibility/AccessibilityToggle";
 import { WhatsAppIcon } from "@/components/shared/BrandIcons";
 import { BirchLeaf, BrandMark } from "@/components/shared/Decor";
 import { LanguageSwitch } from "@/components/shared/LanguageSwitch";
@@ -40,14 +41,15 @@ export function MobileHeader({ open, setOpen }: { open: boolean; setOpen: (open:
   };
 
   return (
-    <div ref={panelRef}>
-      <header className="fixed inset-x-0 top-0 z-[60] border-b border-sage-100/70 bg-milk/92 backdrop-blur-md">
-        <div className="container-mobile flex h-14 items-center gap-2">
+    <div ref={panelRef} className="site-header-wrap">
+      <header className="site-header site-chrome fixed inset-x-0 top-0 z-[60] border-b border-sage-100/70 bg-milk/92 backdrop-blur-md">
+        <div className="container-mobile site-header__row flex h-14 items-center gap-1">
           <a href="#top" onClick={(e) => go(e, "#top")} className="flex min-w-0 items-center gap-2 rounded-xl">
-            <BrandMark className="size-9 shrink-0" />
-            <span className="truncate font-display text-[20px] font-semibold text-forest">{t.name}</span>
+            <BrandMark className="size-8 shrink-0 min-[375px]:size-9" />
+            <span className="truncate font-display text-[18px] font-semibold text-forest min-[375px]:text-[20px]">{t.name}</span>
           </a>
-          <LanguageSwitch className="ml-auto" />
+          <LanguageSwitch size="sm" className="ml-auto shrink-0" />
+          <AccessibilityToggle className="flex size-11 shrink-0 items-center justify-center rounded-full bg-sage-50 text-forest ring-1 ring-sage-100" />
           <button
             ref={toggleRef}
             type="button"

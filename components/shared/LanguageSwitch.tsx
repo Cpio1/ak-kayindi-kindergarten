@@ -8,9 +8,9 @@ const options: { value: Locale; label: string; full: string }[] = [
   { value: "ru", label: "РУС", full: "Русский" },
 ];
 
-export function LanguageSwitch({ className = "", size = "md" }: { className?: string; size?: "md" | "lg" }) {
+export function LanguageSwitch({ className = "", size = "md" }: { className?: string; size?: "sm" | "md" | "lg" }) {
   const { locale, setLocale, t } = useLanguage();
-  const pad = size === "lg" ? "min-h-11 px-4 text-[15px]" : "min-h-9 px-3 text-[13px]";
+  const pad = { sm: "min-h-9 px-2 text-[13px]", md: "min-h-9 px-3 text-[13px]", lg: "min-h-11 px-4 text-[15px]" }[size];
 
   return (
     <div

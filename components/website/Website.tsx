@@ -5,6 +5,7 @@ import { Hero } from "./Hero";
 import { About } from "./About";
 import { Life } from "./Life";
 import { Gallery } from "./Gallery";
+import { Parents } from "./Parents";
 import { Documents } from "./Documents";
 import { Contacts } from "./Contacts";
 import { Footer } from "./Footer";
@@ -19,6 +20,7 @@ export function Website() {
         <About />
         <Life />
         <Gallery />
+        <Parents />
         <Documents />
         <Contacts />
       </main>

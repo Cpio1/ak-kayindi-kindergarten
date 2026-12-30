@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Phone } from "lucide-react";
+import { AccessibilityToggle } from "@/components/accessibility/AccessibilityToggle";
 import { BrandMark } from "@/components/shared/Decor";
 import { LanguageSwitch } from "@/components/shared/LanguageSwitch";
 import { useLanguage } from "@/components/shared/LanguageProvider";
@@ -20,11 +21,11 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+      className={`site-header fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
         scrolled ? "bg-milk/90 shadow-[0_1px_0_rgb(41_53_46/0.08)] backdrop-blur-md" : "bg-milk/60 backdrop-blur-sm"
       }`}
     >
-      <div className="container-site flex h-16 items-center gap-6">
+      <div className="container-site site-header__row flex h-16 max-w-[1280px] items-center gap-3 xl:gap-4">
         <a href="#top" className="flex shrink-0 items-center gap-2.5 rounded-xl">
           <BrandMark className="size-10" />
           <span className="leading-none">
@@ -34,12 +35,12 @@ export function Header() {
         </a>
 
         <nav aria-label={t.ui.menu} className="mx-auto">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center">
             {navItems(t).map((item) => (
               <li key={item.key}>
                 <a
                   href={item.href}
-                  className="rounded-full px-3 py-2 text-[15px] font-semibold text-ink/85 transition-colors hover:bg-sage-50 hover:text-forest xl:px-3.5"
+                  className="block rounded-full px-2 py-2 text-[14px] font-semibold leading-tight text-ink/85 transition-colors hover:bg-sage-50 hover:text-forest xl:whitespace-nowrap xl:px-3 xl:text-[15px]"
                 >
                   {item.label}
                 </a>
@@ -48,11 +49,12 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2">
           <LanguageSwitch />
-          <a href={`#${sectionIds.contacts}`} className="btn btn-primary min-h-10 px-4 text-[15px]">
+          <AccessibilityToggle className="flex size-11 items-center justify-center rounded-full bg-sage-50 text-forest ring-1 ring-sage-100 transition-colors hover:bg-sage-100" />
+          <a href={`#${sectionIds.contacts}`} aria-label={t.ui.contact} className="btn btn-primary min-h-11 px-3.5 text-[15px] xl:px-4">
             <Phone className="size-4" aria-hidden="true" />
-            {t.ui.contact}
+            <span className="hidden xl:inline">{t.ui.contact}</span>
           </a>
         </div>
       </div>

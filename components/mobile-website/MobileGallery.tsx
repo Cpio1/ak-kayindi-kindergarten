@@ -26,6 +26,7 @@ export function MobileGallery({ onLightboxChange }: { onLightboxChange: (open: b
     <button
       type="button"
       onClick={() => setIndex(index)}
+      data-photo={t.gallery.alts[photo.id]}
       aria-label={`${t.gallery.open}: ${t.gallery.alts[photo.id]}`}
       className="relative block aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-sage-100 shadow-soft active:scale-[0.98]"
     >

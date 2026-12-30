@@ -1,6 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { cookies } from "next/headers";
 import { Lora, Nunito } from "next/font/google";
+import { AccessibilityPanel } from "@/components/accessibility/AccessibilityPanel";
+import { AccessibilityProvider } from "@/components/accessibility/AccessibilityProvider";
+import { a11yAttributes, a11yCookie, parseA11y } from "@/components/accessibility/settings";
+import { LanguageProvider } from "@/components/shared/LanguageProvider";
 import { dictionaries, defaultLocale, isLocale, localeCookie } from "@/i18n";
 import { kindergarten } from "@/data/kindergarten";
 import "./globals.css";
@@ -50,9 +54,18 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const locale = await getLocale();
+  const store = await cookies();
+  const a11y = parseA11y(store.get(a11yCookie)?.value);
   return (
-    <html lang={locale} className={`${nunito.variable} ${lora.variable}`}>
-      <body>{children}</body>
+    <html lang={locale} {...a11yAttributes(a11y)} className={`${nunito.variable} ${lora.variable}`}>
+      <body>
+        <LanguageProvider initialLocale={locale} hasSavedChoice={isLocale(store.get(localeCookie)?.value)}>
+          <AccessibilityProvider initial={a11y}>
+            <AccessibilityPanel />
+            <div className="site-content">{children}</div>
+          </AccessibilityProvider>
+        </LanguageProvider>
+      </body>
     </html>
   );
 }

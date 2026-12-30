@@ -19,7 +19,7 @@ export function About() {
       <div className="container-site grid grid-cols-12 items-center gap-10 py-14 xl:gap-14 xl:py-16">
         {/* Фото с подписью руководителя */}
         <Reveal className="relative col-span-5">
-          <div className="relative aspect-[6/5] overflow-hidden rounded-[36px] rounded-tl-[90px] shadow-lift">
+          <div data-photo={t.about.imageAlt} className="relative aspect-[6/5] overflow-hidden rounded-[36px] rounded-tl-[90px] shadow-lift">
             <Image
               src={about.src}
               alt={t.about.imageAlt}
@@ -29,7 +29,7 @@ export function About() {
             />
           </div>
           <figure className="absolute -bottom-8 right-6 flex items-center gap-3 rounded-[22px] bg-white p-2.5 pr-5 shadow-lift">
-            <div className="relative size-16 overflow-hidden rounded-[18px]">
+            <div data-photo-small className="relative size-16 overflow-hidden rounded-[18px]">
               <Image src={director.src} alt={t.about.directorAlt} fill sizes="64px" className="object-cover object-[50%_25%]" />
             </div>
             <figcaption className="leading-tight">

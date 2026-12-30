@@ -61,7 +61,7 @@ export function Hero() {
         >
           <div className="relative size-[min(440px,40vw)] xl:size-[470px]">
             <div className="blob-alt absolute -inset-4 rotate-6 bg-sage/45" aria-hidden="true" />
-            <div className="blob absolute inset-0 overflow-hidden shadow-lift ring-[6px] ring-white">
+            <div data-photo={t.hero.imageAlt} className="blob absolute inset-0 overflow-hidden shadow-lift ring-[6px] ring-white">
               <Image
                 src={hero.src}
                 alt={t.hero.imageAlt}

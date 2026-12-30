@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./accessibility.css";
 
 /* Палитра и шрифты проекта. Цвета доступны как bg-milk, text-forest и т. д. */
 @theme {
@@ -24,6 +25,8 @@
 
 @layer base {
   html {
+    /* Сайт всегда светлый: запрещаем браузеру затемнять страницу */
+    color-scheme: only light;
     /* Отступ под фиксированную шапку при переходе по якорям */
     scroll-padding-top: 76px;
     -webkit-text-size-adjust: 100%;
@@ -103,6 +106,14 @@
 
   .blob-alt {
     border-radius: 44% 56% 62% 38% / 52% 40% 60% 48%;
+  }
+
+  .blob-soft {
+    border-radius: 46% 54% 38% 62% / 60% 44% 56% 40%;
+  }
+
+  .blob-drop {
+    border-radius: 50% 50% 46% 14% / 50% 50% 46% 14%;
   }
 
   .btn {

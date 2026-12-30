@@ -6,6 +6,7 @@ export const sectionIds = {
   life: "life",
   groups: "groups",
   gallery: "gallery",
+  parents: "parents",
   documents: "documents",
   contacts: "contacts",
 } as const;
@@ -15,6 +16,6 @@ type NavKey = keyof Dictionary["nav"];
 export function navItems(t: Dictionary, { withGroups = false } = {}) {
   const keys: NavKey[] = ["about", "life"];
   if (withGroups) keys.push("groups");
-  keys.push("gallery", "documents", "contacts");
+  keys.push("gallery", "parents", "documents", "contacts");
   return keys.map((key) => ({ key, href: `#${sectionIds[key]}`, label: t.nav[key] }));
 }

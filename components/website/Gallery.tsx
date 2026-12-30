@@ -21,6 +21,7 @@ export function Gallery() {
     <button
       type="button"
       onClick={() => setLightboxIndex(index)}
+      data-photo={t.gallery.alts[photo.id]}
       aria-label={`${t.gallery.open}: ${t.gallery.alts[photo.id]}`}
       className="group relative block aspect-[3/2] w-full overflow-hidden rounded-[22px] bg-sage-100 shadow-soft"
     >

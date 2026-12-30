@@ -1,0 +1,456 @@
+/* Версия для слабовидящих. Все правила действуют только при [data-a11y] на <html>
+   (кроме самой панели), поэтому обычный вид сайта не меняется.
+   Слой не указан намеренно: правила должны перекрывать утилиты Tailwind. */
+
+/* ---------- Цветовые схемы: переопределяем токены палитры ---------- */
+[data-a11y] {
+  --a11y-bg: #ffffff;
+  --a11y-fg: #000000;
+  --a11y-scale: 1;
+
+  --color-milk: var(--a11y-bg);
+  --color-cream: var(--a11y-bg);
+  --color-white: var(--a11y-bg);
+  --color-sage-50: var(--a11y-bg);
+  --color-sage-100: var(--a11y-bg);
+  --color-sun: var(--a11y-bg);
+  --color-sun-50: var(--a11y-bg);
+  --color-sage: var(--a11y-fg);
+  --color-forest: var(--a11y-fg);
+  --color-forest-dark: var(--a11y-fg);
+  --color-ink: var(--a11y-fg);
+  --color-ink-soft: var(--a11y-fg);
+  --color-bark: var(--a11y-fg);
+
+  scroll-behavior: auto;
+  scroll-padding-top: calc(var(--a11y-panel-h, 0px) + var(--a11y-header-h, 64px) + 12px);
+}
+
+[data-a11y-scheme="wb"] {
+  --a11y-bg: #000000;
+  --a11y-fg: #ffffff;
+}
+
+[data-a11y-scheme="blue"] {
+  --a11y-bg: #9dd1ff;
+  --a11y-fg: #04264a;
+}
+
+[data-a11y-scheme="yellow"] {
+  --a11y-bg: #ffee58;
+  --a11y-fg: #000000;
+}
+
+[data-a11y-font="lg"] {
+  --a11y-scale: 1.5;
+}
+
+[data-a11y-font="xl"] {
+  --a11y-scale: 2;
+}
+
+[data-a11y] ::selection {
+  background: var(--a11y-fg);
+  color: var(--a11y-bg);
+}
+
+/* Полупрозрачный и «цветной» текст — в полный контраст */
+[data-a11y] .site-content [class*="text-milk/"] {
+  color: var(--color-milk);
+}
+
+[data-a11y] .site-content :is([class*="text-ink/"], [class*="text-[#8a6d1d]"]) {
+  color: var(--color-ink);
+}
+
+/* Карточки и плашки различаются рамкой, а не оттенком */
+[data-a11y] .site-content :is(div, li, span, a, button, figure, ol)[class*="rounded"][class*="bg-"],
+[data-a11y] .site-content .btn,
+[data-a11y] .site-content [class*="ring-sage-100"] {
+  box-shadow: 0 0 0 2px var(--a11y-fg);
+}
+
+[data-a11y] .site-content [data-on-dark] :is(.btn, [class*="rounded"][class*="bg-"]) {
+  box-shadow: 0 0 0 2px var(--a11y-bg);
+}
+
+[data-a11y] .site-content :is(.border-sage-100, .divide-sage-100 > *) {
+  border-color: var(--a11y-fg);
+}
+
+[data-a11y] .site-content .btn:hover {
+  background: var(--a11y-fg);
+  color: var(--a11y-bg);
+  transform: none;
+}
+
+[data-a11y] .site-content :is(p, dd, li) > a:not(.btn, [class*="rounded"], [class*="min-h"]) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Декор отвлекает и теряет смысл в контрастной схеме */
+[data-a11y] .site-content :is([data-decor], .birch-line, .blob-alt) {
+  display: none;
+}
+
+/* ---------- Анимации отключены ---------- */
+[data-a11y] .site-content *,
+[data-a11y] .site-content *::before,
+[data-a11y] .site-content *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Блоки с появлением при прокрутке видны сразу */
+[data-a11y] .site-content main [style*="opacity"] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* ---------- Изображения ---------- */
+[data-a11y] .site-content img {
+  filter: grayscale(1) contrast(1.15);
+}
+
+[data-a11y] .site-content .blob {
+  border-radius: 24px;
+}
+
+/* Вместо скрытого фото показываем его описание (кроме просмотра во весь экран) */
+[data-a11y-images="off"] .site-content [data-photo] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: auto;
+  min-height: 100px;
+  border-radius: 16px;
+  background: var(--a11y-bg);
+  box-shadow: inset 0 0 0 2px var(--a11y-fg);
+}
+
+[data-a11y-images="off"] .site-content [data-photo] img,
+[data-a11y-images="off"] .site-content [data-photo-small] {
+  display: none;
+}
+
+[data-a11y-images="off"] .site-content [data-photo]::after {
+  content: attr(data-photo);
+  padding: 14px;
+  color: var(--a11y-fg);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ---------- Размер текста ---------- */
+/* zoom, а не font-size: вместе с текстом растут иконки и области нажатия,
+   а строки переносятся заново, как при масштабировании в браузере */
+[data-a11y-font="lg"] .site-content {
+  zoom: 1.5;
+}
+
+[data-a11y-font="xl"] .site-content {
+  zoom: 2;
+}
+
+[data-a11y] .site-content {
+  overflow-wrap: break-word;
+}
+
+/* Длинные слова переносятся внутри своей колонки, а не распирают её */
+[data-a11y] .site-content :is(li, figure, button, div).flex > :not(.shrink-0, svg) {
+  min-width: 0;
+}
+
+/* ---------- Липкая шапка под панелью ---------- */
+[data-a11y] .site-header {
+  position: sticky;
+  top: calc(var(--a11y-panel-h, 0px) / var(--a11y-scale));
+  background: var(--a11y-bg);
+  border-bottom: 2px solid var(--a11y-fg);
+  backdrop-filter: none;
+}
+
+[data-a11y] .site-header-wrap {
+  display: contents;
+}
+
+[data-a11y] .site-header__row {
+  height: auto;
+  min-height: 56px;
+  flex-wrap: wrap;
+  padding-block: 6px;
+}
+
+[data-a11y] .site-header__row {
+  letter-spacing: normal;
+}
+
+[data-a11y] .site-header__row > nav ul {
+  flex-wrap: wrap;
+}
+
+/* В мобильной шапке всё остаётся в одну строку, название при нехватке места сокращается */
+[data-a11y] .site-header-wrap .site-header__row {
+  flex-wrap: nowrap;
+}
+
+[data-a11y] .site-content .site-header nav a {
+  box-shadow: none !important;
+}
+
+[data-a11y] .site-content .site-header nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Пока открыты настройки, нижняя панель не отнимает место у текста */
+[data-a11y] body:has(#a11y-panel) .site-actionbar {
+  display: none;
+}
+
+[data-a11y] #top {
+  padding-top: 0;
+}
+
+[data-a11y] #mobile-menu {
+  top: calc((var(--a11y-panel-h, 0px) + var(--a11y-header-h, 56px)) / var(--a11y-scale));
+  max-height: calc((100dvh - var(--a11y-panel-h, 0px) - var(--a11y-header-h, 56px)) / var(--a11y-scale));
+}
+
+/* ---------- Интервалы ---------- */
+[data-a11y-spacing="md"] .site-content {
+  --a11y-leading: 1.8;
+  letter-spacing: 0.06em;
+}
+
+[data-a11y-spacing="lg"] .site-content {
+  --a11y-leading: 2.1;
+  letter-spacing: 0.12em;
+}
+
+:is([data-a11y-spacing="md"], [data-a11y-spacing="lg"]) .site-content :is(main, footer) :is(p, dd, li, li span, dt) {
+  line-height: var(--a11y-leading);
+}
+
+:is([data-a11y-spacing="md"], [data-a11y-spacing="lg"]) .site-content :is(h1, h2, h3, h4, h1 span) {
+  letter-spacing: inherit;
+  line-height: 1.4;
+}
+
+/* ---------- Телефон ---------- */
+@media (max-width: 639.98px) {
+  /* Шапка и нижняя панель остаются прежнего размера, чтобы хватало места тексту */
+  [data-a11y-font="lg"] .site-chrome {
+    zoom: 0.66667;
+  }
+
+  [data-a11y-font="xl"] .site-chrome {
+    zoom: 0.5;
+  }
+
+  [data-a11y] .site-header.site-chrome {
+    top: var(--a11y-panel-h, 0px);
+  }
+
+  :is([data-a11y-font="lg"], [data-a11y-font="xl"]) .site-content .container-mobile:not(.site-header__row) {
+    padding-inline: 10px;
+    hyphens: auto;
+  }
+
+  :is([data-a11y-font="lg"], [data-a11y-font="xl"]) .site-content :is([role="tablist"], footer .grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is([data-a11y-font="lg"], [data-a11y-font="xl"]) .site-content [role="tab"] {
+    min-height: 0;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  /* Буквы уже крупные: полная разрядка не оставила бы места длинным словам */
+  [data-a11y-font="xl"][data-a11y-spacing="md"] .site-content {
+    letter-spacing: 0.03em;
+  }
+
+  [data-a11y-font="xl"][data-a11y-spacing="lg"] .site-content {
+    letter-spacing: 0.06em;
+  }
+
+  /* При 200% на строку остаётся около 175 px: складываем ряды в столбец */
+  [data-a11y-font="xl"] .site-content :is(main, footer, #mobile-menu) .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  [data-a11y-font="xl"] .site-content :is(main, footer) :is(.grid > *) {
+    grid-column: auto;
+  }
+
+  [data-a11y-font="xl"] .site-content :is(main, footer) :is(li, div, figure).flex {
+    flex-wrap: wrap;
+  }
+
+  [data-a11y-font="xl"] .site-content :is(main, footer) :is(li, div, figure).flex > * {
+    max-width: 100%;
+  }
+
+  /* Название группы — отдельной строкой под иконкой */
+  [data-a11y-font="xl"] .site-content main li div.flex-1 {
+    flex-basis: 100%;
+  }
+
+  [data-a11y-font="xl"] .site-content main li > [class*="p-4.5"] {
+    padding: 12px;
+  }
+
+  /* Подписи на главном фото расходятся к его краям */
+  [data-a11y-font="xl"] .site-content [data-photo] ~ span.top-5 {
+    top: -14px;
+  }
+
+  [data-a11y-font="xl"] .site-content [data-photo] ~ span.bottom-7 {
+    bottom: -14px;
+  }
+
+  [data-a11y-font="xl"] .site-content h1 > span:first-child {
+    font-size: 32px;
+  }
+
+  [data-a11y-font="xl"] .site-content :is(h2, h1 > span:last-child) {
+    font-size: 21px;
+  }
+
+  [data-a11y-font="xl"] .site-content :is(h3, h4) {
+    font-size: 17px;
+  }
+
+  [data-a11y-font="xl"] .site-content .btn {
+    padding: 8px 12px;
+  }
+}
+
+/* ---------- Панель настроек ---------- */
+.a11y-panel {
+  position: sticky;
+  top: 0;
+  z-index: 70;
+  background: #1f3529;
+  color: #ffffff;
+  border-bottom: 3px solid #f3d986;
+}
+
+.a11y-panel__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding: 8px 20px;
+}
+
+.a11y-panel__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.a11y-panel__group {
+  display: flex;
+  gap: 4px;
+}
+
+.a11y-panel button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 11px;
+  border: 2px solid rgb(255 255 255 / 0.55);
+  border-radius: 14px 14px 14px 5px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.a11y-panel small {
+  font-size: 13px;
+}
+
+.a11y-panel button:hover {
+  border-color: #f3d986;
+}
+
+.a11y-panel button[aria-pressed="true"] {
+  background: #f3d986;
+  border-color: #f3d986;
+  color: #1f3529;
+}
+
+.a11y-panel button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.a11y-panel button[data-swatch="bw"] { background: #ffffff; color: #000000; }
+.a11y-panel button[data-swatch="wb"] { background: #000000; color: #ffffff; }
+.a11y-panel button[data-swatch="blue"] { background: #9dd1ff; color: #04264a; }
+.a11y-panel button[data-swatch="yellow"] { background: #ffee58; color: #000000; }
+
+.a11y-panel button[data-swatch][aria-pressed="true"] {
+  border-color: #1f3529;
+  box-shadow: 0 0 0 3px #f3d986;
+}
+
+.a11y-panel .a11y-panel__reset {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #1f3529;
+}
+
+.a11y-panel .a11y-panel__close {
+  margin-left: auto;
+  padding: 0;
+}
+
+@media (max-width: 639.98px) {
+  .a11y-panel__row {
+    gap: 6px;
+    padding: 6px 12px 8px;
+  }
+
+  /* Заголовок и кнопка «свернуть» — в первой строке */
+  .a11y-panel__title {
+    flex: 1 1 calc(100% - 56px);
+    order: -2;
+    font-size: 14px;
+  }
+
+  .a11y-panel .a11y-panel__close {
+    order: -1;
+  }
+
+  .a11y-panel button {
+    padding-inline: 8px;
+    font-size: 14px;
+  }
+
+  .a11y-panel small {
+    display: none;
+  }
+}
+
+/* На низком экране (телефон боком) панель не липнет, иначе закроет текст */
+@media (max-height: 480px) {
+  .a11y-panel {
+    position: static;
+  }
+}

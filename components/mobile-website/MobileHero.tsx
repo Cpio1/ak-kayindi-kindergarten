@@ -42,7 +42,7 @@ export function MobileHero() {
           transition={{ duration: 0.7, ease, delay: 0.08 }}
         >
           <div className="blob-alt absolute -inset-2.5 rotate-6 bg-sage/45" aria-hidden="true" />
-          <div className="blob absolute inset-0 overflow-hidden shadow-lift ring-4 ring-white">
+          <div data-photo={t.hero.imageAlt} className="blob absolute inset-0 overflow-hidden shadow-lift ring-4 ring-white">
             <Image
               src={hero.src}
               alt={t.hero.imageAlt}

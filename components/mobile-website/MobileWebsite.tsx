@@ -6,6 +6,7 @@ import { MobileHero } from "./MobileHero";
 import { MobileAbout } from "./MobileAbout";
 import { MobileLife } from "./MobileLife";
 import { MobileGallery } from "./MobileGallery";
+import { MobileParents } from "./MobileParents";
 import { MobileDocuments } from "./MobileDocuments";
 import { MobileContacts } from "./MobileContacts";
 import { MobileFooter } from "./MobileFooter";
@@ -24,6 +25,7 @@ export function MobileWebsite() {
         <MobileAbout />
         <MobileLife />
         <MobileGallery onLightboxChange={setLightboxOpen} />
+        <MobileParents />
         <MobileDocuments />
         <MobileContacts />
       </main>

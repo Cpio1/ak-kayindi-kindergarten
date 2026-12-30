@@ -17,7 +17,7 @@ export function BirchLeaf({ className, ...props }: SvgProps) {
 
 export function BirchBranch({ className, ...props }: SvgProps) {
   return (
-    <svg viewBox="0 0 220 120" fill="none" aria-hidden="true" className={className} {...props}>
+    <svg data-decor viewBox="0 0 220 120" fill="none" aria-hidden="true" className={className} {...props}>
       <path d="M4 18c40 6 80 22 112 46s62 38 100 42" stroke="#6f7b70" strokeWidth="2.4" strokeLinecap="round" />
       <path d="M58 32c-4 14-2 26 6 36M120 68c8 10 10 22 6 34M168 92c-2-12 2-24 12-32" stroke="#6f7b70" strokeWidth="1.8" strokeLinecap="round" />
       {[
@@ -42,7 +42,7 @@ export function BirchBranch({ className, ...props }: SvgProps) {
 
 export function Sun({ className, ...props }: SvgProps) {
   return (
-    <svg viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className} {...props}>
+    <svg data-decor viewBox="0 0 80 80" fill="none" aria-hidden="true" className={className} {...props}>
       <circle cx="40" cy="40" r="17" fill="#f3d986" />
       <circle cx="40" cy="40" r="17" stroke="#e3c35f" strokeWidth="1.5" />
       {Array.from({ length: 10 }, (_, i) => {
@@ -68,7 +68,7 @@ export function Sun({ className, ...props }: SvgProps) {
 
 export function Cloud({ className, ...props }: SvgProps) {
   return (
-    <svg viewBox="0 0 120 60" fill="none" aria-hidden="true" className={className} {...props}>
+    <svg data-decor viewBox="0 0 120 60" fill="none" aria-hidden="true" className={className} {...props}>
       <path
         d="M24 52h70c12 0 20-8 20-18 0-11-9-19-20-18-3-9-12-15-22-14-9 1-15 6-18 13-3-2-7-3-11-2-8 2-12 8-12 15-9 0-15 6-15 13 0 6 4 11 8 11Z"
         fill="#ffffff"
@@ -82,7 +82,7 @@ export function Cloud({ className, ...props }: SvgProps) {
 /** Ствол берёзы — вертикальная полоса с тёмными «чечевичками» */
 export function BirchTrunk({ className, ...props }: SvgProps) {
   return (
-    <svg viewBox="0 0 24 200" fill="none" aria-hidden="true" preserveAspectRatio="none" className={className} {...props}>
+    <svg data-decor viewBox="0 0 24 200" fill="none" aria-hidden="true" preserveAspectRatio="none" className={className} {...props}>
       <rect x="2" y="0" width="20" height="200" rx="10" fill="#ffffff" stroke="#dcdcd2" strokeWidth="1.5" />
       {[18, 46, 70, 104, 132, 166, 186].map((y, i) => (
         <path key={y} d={`M${i % 2 ? 10 : 4} ${y}h${i % 3 ? 8 : 12}`} stroke="#3b3f3a" strokeWidth="3" strokeLinecap="round" />

@@ -28,11 +28,11 @@ export function MobileAbout() {
         </Reveal>
 
         <Reveal className="relative mt-5">
-          <div className="relative aspect-[6/5] overflow-hidden rounded-[28px] rounded-tl-[64px] shadow-lift">
+          <div data-photo={t.about.imageAlt} className="relative aspect-[6/5] overflow-hidden rounded-[28px] rounded-tl-[64px] shadow-lift">
             <Image src={about.src} alt={t.about.imageAlt} fill sizes="(max-width: 640px) 92vw, 600px" className="object-cover object-[50%_45%]" />
           </div>
           <figure className="relative -mt-8 ml-auto mr-3 flex w-fit max-w-[92%] items-center gap-3 rounded-[20px] bg-white p-2 pr-4 shadow-lift">
-            <div className="relative size-14 shrink-0 overflow-hidden rounded-[15px]">
+            <div data-photo-small className="relative size-14 shrink-0 overflow-hidden rounded-[15px]">
               <Image src={director.src} alt={t.about.directorAlt} fill sizes="56px" className="object-cover object-[50%_25%]" />
             </div>
             <figcaption className="leading-tight">

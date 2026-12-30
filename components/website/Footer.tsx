@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { kindergarten } from "@/data/kindergarten";
+import { AccessibilityToggle } from "@/components/accessibility/AccessibilityToggle";
 import { useLanguage } from "@/components/shared/LanguageProvider";
 import { navItems } from "@/components/shared/sections";
 import { Wave } from "@/components/shared/Decor";
@@ -18,7 +19,7 @@ export function Footer() {
       <div className="bg-forest text-milk">
         <div className="container-site grid grid-cols-12 gap-8 py-10">
           <div className="col-span-4 flex items-start gap-4">
-            <div className="relative size-16 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-milk/30">
+            <div data-photo-small className="relative size-16 shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-milk/30">
               <Image src={kindergarten.images.logo.src} alt="" fill sizes="64px" className="object-cover" />
             </div>
             <div>
@@ -62,9 +63,12 @@ export function Footer() {
           </div>
         </div>
         <div className="border-t border-milk/15">
-          <p className="container-site py-4 text-[13.5px] text-milk/65" suppressHydrationWarning>
-            © {year} «{t.name}» — {t.footer.rights}
-          </p>
+          <div className="container-site flex flex-wrap items-center justify-between gap-x-6 py-2">
+            <p className="text-[13.5px] text-milk/65" suppressHydrationWarning>
+              © {year} «{t.name}» — {t.footer.rights}
+            </p>
+            <AccessibilityToggle withLabel className="flex min-h-11 items-center gap-2 text-left text-[14.5px] text-milk/85 underline decoration-milk/40 underline-offset-4 hover:text-sun" />
+          </div>
         </div>
       </div>
     </footer>

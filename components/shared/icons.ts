@@ -1,19 +1,34 @@
 import {
+  AlarmClock,
   Bird,
   BookOpenText,
   Bus,
   Calculator,
   Cherry,
   Clock,
+  Cookie,
   Flower2,
+  Footprints,
+  Gem,
   GraduationCap,
   Hand,
   HeartHandshake,
+  HeartPulse,
+  House,
+  ListChecks,
   MessageCircle,
+  MessagesSquare,
+  Moon,
   Palette,
+  Pill,
+  Puzzle,
+  Scissors,
   Shapes,
   ShieldCheck,
+  Shirt,
+  Smartphone,
   Sprout,
+  TreeDeciduous,
   Utensils,
 } from "lucide-react";
 
@@ -50,3 +65,43 @@ export type DirectionKey = keyof typeof directionIcons;
 export type ValueKey = keyof typeof valueIcons;
 export const directionKeys = Object.keys(directionIcons) as DirectionKey[];
 export const valueKeys = Object.keys(valueIcons) as ValueKey[];
+
+// Раздел «Ата-аналарға / Родителям»
+export const parentsTabIcons = {
+  adaptation: HeartHandshake,
+  home: House,
+  rules: ListChecks,
+} as const;
+
+export const paceIcons = {
+  quick: Flower2,
+  gradual: Sprout,
+  long: TreeDeciduous,
+} as const;
+
+export const topicKeys = ["prepare", "firstDays", "goodbye", "support", "avoid", "routine"] as const;
+
+export const homeIcons = {
+  valuables: Gem,
+  small: Puzzle,
+  sharp: Scissors,
+  medicine: Pill,
+  gadgets: Smartphone,
+  food: Cookie,
+} as const;
+
+export const ruleIcons = {
+  arrive: AlarmClock,
+  sleep: Moon,
+  clothes: Shirt,
+  health: HeartPulse,
+  contact: MessagesSquare,
+  pickup: Footprints,
+} as const;
+
+export type ParentsTab = keyof typeof parentsTabIcons;
+export type PaceKey = keyof typeof paceIcons;
+export const parentsTabKeys = Object.keys(parentsTabIcons) as ParentsTab[];
+export const paceKeys = Object.keys(paceIcons) as PaceKey[];
+export const homeKeys = Object.keys(homeIcons) as (keyof typeof homeIcons)[];
+export const ruleKeys = Object.keys(ruleIcons) as (keyof typeof ruleIcons)[];

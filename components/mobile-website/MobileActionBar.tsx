@@ -28,7 +28,7 @@ export function MobileActionBar({ hidden }: { hidden: boolean }) {
     <AnimatePresence>
       {visible && !hidden && (
         <motion.div
-          className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))]"
+          className="site-chrome site-actionbar fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(0.6rem,env(safe-area-inset-bottom))]"
           initial={{ y: 90, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 90, opacity: 0 }}
